@@ -322,6 +322,19 @@ dialog.sp img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius
 .mate .mn { font-family: var(--serif); font-size: 1.1rem; line-height: 1.2; }
 .mate .ms { font-family: var(--serif); font-style: italic; font-size: .85rem; color: var(--ink-2); }
 .mate .mw { font-size: .86rem; color: var(--ink-2); margin-top: 3px; line-height: 1.4; }
+/* The Monarch's relationships open on a tap: the evidence and its source (28 Nov 2026). */
+.mate-hint { font-size: .9rem; color: var(--ink-2); margin: -4px 0 12px; text-align: center; }
+.mate-d { display: block; }
+.mate-d > summary { list-style: none; cursor: pointer; grid-template-columns: 64px 1fr auto; }
+.mate-d > summary::-webkit-details-marker { display: none; }
+.mate-d > summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.mate-plus { font-family: var(--mono); font-size: 1.1rem; color: var(--forest); width: 1.4em; text-align: center; transition: transform .2s ease; }
+.mate-d[open] > summary { border-color: var(--card-edge); border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; }
+.mate-d[open] .mate-plus { transform: rotate(45deg); }
+.mate-more { margin: 4px 0 0; padding: 10px 14px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px 6px 16px 16px; font-size: .88rem; line-height: 1.45; color: var(--ink); }
+.mate-more p { margin: 0 0 6px; }
+.mate-more .mate-src { margin: 0; color: var(--ink-2); font-size: .82rem; }
+.mate-more a { color: var(--forest); }
 
 /* the app in three steps, numbered, no icons */
 .steps3 { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 18px; }
