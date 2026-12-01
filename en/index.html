@@ -25,7 +25,8 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/mark-morpho-180.png">
 <link rel="preload" href="../assets/fonts/Gelasio-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=e5c7c407">
+<link rel="stylesheet" href="../assets/site.css?v=65718cd2">
+<link rel="stylesheet" href="../assets/turn.css?v=4df7b515">
 <style>@font-face{font-family:"Gelasio";src:url("../assets/fonts/Gelasio-400.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:"Gelasio";src:url("../assets/fonts/Gelasio-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/IBMPlexMono-400.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url("../assets/fonts/IBMPlexMono-600.woff2") format("woff2");font-weight:600;font-display:swap}</style>
 </head>
 <body>
@@ -45,7 +46,7 @@
 
 <section class="hero">
   <div class="wrap grid">
-    <div>
+    <div class="hero-text">
       <span class="pill">Beta · Colombia</span>
       <h1>A living field guide to <em>Colombia's biodiversity.</em></h1>
       <p class="sub">That ant, that tree, and that little bird are your neighbours. Tawari tells you who they are, and who they live with.</p>
@@ -60,13 +61,93 @@
         <li>On iPhone, by invitation</li>
       </ul>
     </div>
-    <div class="phone">
-      <figure>
-        <img src="../assets/screens/en/card-hormiga-arriera.webp" alt="The hairy-headed leafcutter ant card in Tawari: a photo of leafcutter ants walking on a stone and the card's first sentence" width="360" height="783" fetchpriority="high">
-        <figcaption>The hairy-headed leafcutter ant, <span class="sci">Atta cephalotes</span>. Photo: Tommy Andriollo (<a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">CC BY 4.0</a>, <a href="https://www.gbif.org/occurrence/5938116057" rel="noopener">GBIF</a>), cropped.</figcaption>
-      </figure>
+    <div class="book-track">
+      <div class="book-stage">
+        <ol class="book" aria-label="Six Tawari cards">
+          <li class="leaf" style="--i:0">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="../assets/turn/en/harpia-720.webp">
+                <img src="../assets/turn/en/harpia-360.webp" width="360" height="185" alt="The harpy eagle card in Tawari: the bird perched among branches, above its name and its IUCN category." fetchpriority="high">
+              </picture>
+              <div class="page-text">
+                <p class="hook">The most powerful eagle in the Americas can snatch a full-grown sloth from a branch while flying, without even landing.</p>
+                <p class="folio"><span>Accipitridae</span><span>Plate 1 of 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:1">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="../assets/turn/en/roble-720.webp">
+                <img src="../assets/turn/en/roble-360.webp" width="360" height="185" alt="The Andean oak card in Tawari: Andean oak leaves, above its name and its IUCN category." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">Colombia's Andean highlands are anchored by a single oak species so dominant it forms entire forests, and two parrots found nowhere else on Earth depend on it to survive.</p>
+                <p class="folio"><span>Fagaceae</span><span>Plate 2 of 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:2">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="../assets/turn/en/atta-720.webp">
+                <img src="../assets/turn/en/atta-360.webp" width="360" height="185" alt="The hairy-headed leafcutter ant card in Tawari: an ant on a stone, above its name." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">A single queen can reign for over 20 years while five million workers run one of nature's most sophisticated underground fungus farms.</p>
+                <p class="folio"><span>Formicidae</span><span>Plate 3 of 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:3">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="../assets/turn/en/dendrobates-720.webp">
+                <img src="../assets/turn/en/dendrobates-360.webp" width="360" height="185" alt="The yellow-striped poison dart frog card in Tawari: a black frog with yellow stripes on a log, above its name and its IUCN category." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">A tiny Colombian frog tough enough to thrive in banana plantations, yet its skin carries toxins that make predators regret the attempt.</p>
+                <p class="folio"><span>Dendrobatidae</span><span>Plate 4 of 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:4">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="../assets/turn/en/cookeina-720.webp">
+                <img src="../assets/turn/en/cookeina-360.webp" width="360" height="185" alt="The Cookeina speciosa card in Tawari: a cup-shaped fungus on wood, above its Spanish name." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">This vivid cup fungus, known in Colombia as 'olla de madremonte', signals a healthy forest floor wherever rotting wood quietly feeds the jungle back to life.</p>
+                <p class="folio"><span>Sarcoscyphaceae</span><span>Plate 5 of 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:5">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="../assets/turn/en/tremarctos-720.webp">
+                <img src="../assets/turn/en/tremarctos-360.webp" width="360" height="185" alt="The Andean bear card in Tawari: a black bear among shrubs, above its name and its IUCN category." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">South America's only bear, and the last remaining short-faced bear (subfamily Tremarctinae).</p>
+                <p class="folio"><span>Ursidae</span><span>Plate 6 of 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+        </ol>
+        <p class="book-hint" aria-hidden="true">Scroll down to turn the pages</p>
+      </div>
     </div>
   </div>
+  <div class="wrap"><p class="credits">Card photos, cropped: Christoph Moning (harpy eagle, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/447085421" rel="noopener">iNaturalist</a>), margaritarestrepou (Andean oak, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener">CC0 1.0</a>, <a href="https://www.inaturalist.org/photos/38976634" rel="noopener">iNaturalist</a>), Luke Lythgoe (hairy-headed leafcutter ant, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/181269406" rel="noopener">iNaturalist</a>), José Gabriel Julio Guzmán (yellow-striped poison dart frog, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/62296583" rel="noopener">iNaturalist</a>), Zac Peterson (<span class="sci">Cookeina speciosa</span>, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/207572364" rel="noopener">iNaturalist</a>) and Jonathan Candil Méndez (Andean bear, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/165975083" rel="noopener">iNaturalist</a>).</p></div>
 </section>
 
 <section id="finds-section">
@@ -311,6 +392,7 @@
 </dialog>
 
 <script src="../assets/explorer.js?v=350d8d7a" defer></script>
+<script src="../assets/turn.js?v=0d7fbbe0" defer></script>
 <script src="../assets/motion.js?v=08419f19" defer></script>
 <script src="../assets/waitlist.js?v=6331dd1f" defer></script>
 </body>

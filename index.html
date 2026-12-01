@@ -25,7 +25,8 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/mark-morpho-180.png">
 <link rel="preload" href="assets/fonts/Gelasio-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=e5c7c407">
+<link rel="stylesheet" href="assets/site.css?v=65718cd2">
+<link rel="stylesheet" href="assets/turn.css?v=4df7b515">
 </head>
 <body>
 
@@ -44,7 +45,7 @@
 
 <section class="hero">
   <div class="wrap grid">
-    <div>
+    <div class="hero-text">
       <span class="pill">Beta · Colombia</span>
       <h1>Una guía de campo viva para <em>la biodiversidad de Colombia.</em></h1>
       <p class="sub">Esa hormiga, ese árbol y ese pajarito son tus vecinos. Tawari te dice quiénes son, y con quién viven.</p>
@@ -59,13 +60,93 @@
         <li>En iPhone, por invitación</li>
       </ul>
     </div>
-    <div class="phone">
-      <figure>
-        <img src="assets/screens/card-hormiga-arriera.webp" alt="Ficha de la hormiga arriera roja en Tawari: la foto de varias hormigas arrieras caminando sobre una piedra y la primera frase de la ficha" width="360" height="783" fetchpriority="high">
-        <figcaption>La hormiga arriera roja, <span class="sci">Atta cephalotes</span>. Foto: Tommy Andriollo (<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, <a href="https://www.gbif.org/occurrence/5938116057" rel="noopener">GBIF</a>), recortada.</figcaption>
-      </figure>
+    <div class="book-track">
+      <div class="book-stage">
+        <ol class="book" aria-label="Seis fichas de Tawari">
+          <li class="leaf" style="--i:0">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="assets/turn/harpia-720.webp">
+                <img src="assets/turn/harpia-360.webp" width="360" height="185" alt="Ficha del águila arpía en Tawari: el ave posada entre ramas, sobre su nombre y su categoría de la UICN." fetchpriority="high">
+              </picture>
+              <div class="page-text">
+                <p class="hook">El águila más poderosa de América puede arrancar un perezoso adulto de las ramas de un árbol sin siquiera posarse.</p>
+                <p class="folio"><span>Accipitridae</span><span>Lámina 1 de 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:1">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="assets/turn/roble-720.webp">
+                <img src="assets/turn/roble-360.webp" width="360" height="185" alt="Ficha del roble en Tawari: hojas de roble andino, sobre su nombre." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">Los Andes colombianos están sostenidos por una sola especie de roble tan dominante que forma bosques enteros, y dos loros que no existen en ningún otro lugar del planeta dependen de él para sobrevivir.</p>
+                <p class="folio"><span>Fagaceae</span><span>Lámina 2 de 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:2">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="assets/turn/atta-720.webp">
+                <img src="assets/turn/atta-360.webp" width="360" height="185" alt="Ficha de la hormiga arriera roja en Tawari: dos hormigas sobre una piedra, sobre su nombre." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">Una sola reina puede gobernar durante más de 20 años mientras cinco millones de obreras operan una de las granjas de hongos subterráneas más sofisticadas de la naturaleza.</p>
+                <p class="folio"><span>Formicidae</span><span>Lámina 3 de 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:3">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="assets/turn/dendrobates-720.webp">
+                <img src="assets/turn/dendrobates-360.webp" width="360" height="185" alt="Ficha de la rana veneno de dardo en Tawari: una rana negra con rayas amarillas sobre un tronco, sobre su nombre." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">Esta ranita colombiana sobrevive hasta en las bananeras, pero carga un veneno que hace arrepentir a cualquier depredador.</p>
+                <p class="folio"><span>Dendrobatidae</span><span>Lámina 4 de 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:4">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="assets/turn/cookeina-720.webp">
+                <img src="assets/turn/cookeina-360.webp" width="360" height="185" alt="Ficha de la copa rosa en Tawari: un hongo en forma de copa sobre madera, sobre su nombre." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">La 'olla de madremonte' es un hongo en forma de copa que anuncia un suelo forestal vivo: donde aparece, los troncos muertos están alimentando en silencio el renacimiento de la selva.</p>
+                <p class="folio"><span>Sarcoscyphaceae</span><span>Lámina 5 de 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+          <li class="leaf" style="--i:5">
+            <article class="page">
+              <picture>
+                <source media="(min-width: 820px)" srcset="assets/turn/tremarctos-720.webp">
+                <img src="assets/turn/tremarctos-360.webp" width="360" height="185" alt="Ficha del oso andino en Tawari: un oso negro entre arbustos, sobre su nombre." decoding="async">
+              </picture>
+              <div class="page-text">
+                <p class="hook">El único oso de Sudamérica y el último que queda de los osos de cara corta (subfamilia Tremarctinae).</p>
+                <p class="folio"><span>Ursidae</span><span>Lámina 6 de 6</span></p>
+              </div>
+              <span class="shade" aria-hidden="true"></span>
+            </article>
+          </li>
+        </ol>
+        <p class="book-hint" aria-hidden="true">Baja para pasar las páginas</p>
+      </div>
     </div>
   </div>
+  <div class="wrap"><p class="credits">Fotos de las fichas, recortadas: Christoph Moning (águila arpía, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/447085421" rel="noopener">iNaturalist</a>), margaritarestrepou (roble, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" rel="noopener">CC0 1.0</a>, <a href="https://www.inaturalist.org/photos/38976634" rel="noopener">iNaturalist</a>), Tommy Andriollo (hormiga arriera roja, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, <a href="https://www.gbif.org/occurrence/5938116057" rel="noopener">GBIF</a>), José Gabriel Julio Guzmán (rana veneno de dardo, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/62296583" rel="noopener">iNaturalist</a>), Zac Peterson (copa rosa, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/207572364" rel="noopener">iNaturalist</a>) y Jonathan Candil Méndez (oso andino, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, <a href="https://www.inaturalist.org/photos/165975083" rel="noopener">iNaturalist</a>).</p></div>
 </section>
 
 <section id="gincanas">
@@ -310,6 +391,7 @@
 </dialog>
 
 <script src="assets/explorer.js?v=350d8d7a" defer></script>
+<script src="assets/turn.js?v=0d7fbbe0" defer></script>
 <script src="assets/motion.js?v=08419f19" defer></script>
 <script src="assets/waitlist.js?v=6331dd1f" defer></script>
 </body>

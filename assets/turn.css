@@ -1,0 +1,77 @@
+/* tawari.id, the opening (WP-217): six species cards as the pages of a field guide, turning as the reader scrolls.
+   At rest (no script, a link preview, or a reader who asked for less motion) the book shows its first page, still.
+   assets/turn.js adds .js-turn to <html> only when motion is allowed, and then drives one number per page, --t,
+   from 0 (lying flat) to 1 (turned away). Tokens and type come from site.css. */
+
+.hero-text { min-width: 0; }
+
+.book-track { position: relative; min-width: 0; }
+.book-stage { position: relative; padding: 6px 0 8px; }
+
+.book {
+  list-style: none; margin: 0 auto; padding: 0; position: relative;
+  width: min(100%, 320px); aspect-ratio: 6 / 7;
+  perspective: 2400px; perspective-origin: 0 50%;
+}
+/* never wider than its column: just past 820 px the right column is narrower than 360 px */
+@media (min-width: 820px) { .book { width: min(100%, 360px); } }
+
+/* the block of pages under the top one: three paper edges, offset down and right like a closed guide */
+.book::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 4px 14px 14px 4px;
+  background: var(--surface); border: 1px solid var(--line);
+  transform: translate(5px, 6px);
+  box-shadow: 2px 3px 0 -1px var(--surface), 2px 3px 0 0 var(--line), 4px 6px 0 -1px var(--surface), 4px 6px 0 0 var(--line),
+    0 20px 44px -10px rgba(17,17,11,.22);
+}
+
+.leaf { position: absolute; inset: 0; transform-origin: 0 50%; z-index: calc(20 - var(--i, 0)); }
+.page {
+  position: relative; height: 100%; margin: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 2px rgba(17,17,11,.06);
+}
+/* the spine: a soft fold along the bound edge */
+.page::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 22px; z-index: 2; pointer-events: none;
+  background: linear-gradient(to right, rgba(17,17,11,.16), rgba(17,17,11,.04) 45%, rgba(17,17,11,0));
+}
+.page picture, .page img { display: block; width: 100%; height: auto; }
+.page img { aspect-ratio: 360 / 185; object-fit: cover; background: var(--card); }
+.page-text { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 14px 18px 12px 26px; }
+.hook { margin: 0; font-family: var(--serif); font-style: italic; font-size: .98rem; line-height: 1.42; color: var(--ink); text-wrap: pretty; }
+@media (min-width: 820px) { .hook { font-size: 1.04rem; } }
+.folio {
+  margin: auto 0 0; padding-top: 9px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 10px;
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3);
+}
+.book-hint { display: none; margin: 26px 0 0; text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+
+/* ---- the turn, only with the script and motion allowed ---- */
+/* the hint invites the first turn, then fades: a turning page would cover it, and the last page has none after it */
+.js-turn .book-hint { display: block; transition: opacity .3s ease; }
+.js-turn .turning .book-hint { opacity: 0; }
+/* pinned with room above: a page's far edge rises toward the reader as it turns */
+.js-turn .book-stage { position: sticky; top: calc(var(--bar, 60px) + 30px); }
+.js-turn .leaf {
+  transform: rotateY(calc(var(--t, 0) * -102deg));
+  backface-visibility: hidden; will-change: transform;
+}
+.js-turn .leaf[data-gone] { visibility: hidden; }
+/* the turning page darkens as it lifts away from the light */
+.js-turn .page::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(to left, rgba(17,17,11,.30), rgba(17,17,11,.06) 55%, rgba(17,17,11,0));
+  opacity: var(--t, 0);
+}
+/* and casts a shadow on the page beneath it, strongest mid-turn */
+.js-turn .page .shade {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(to right, rgba(17,17,11,.20), rgba(17,17,11,0) 70%);
+  opacity: var(--shade, 0);
+}
+@media (min-width: 820px) {
+  .js-turn .hero .grid { align-items: start; }
+  .js-turn .hero-text { position: sticky; top: calc(var(--bar, 60px) + 40px); }
+}
