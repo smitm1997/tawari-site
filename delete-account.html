@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="es" href="https://tawari.id/eliminar-cuenta.html">
 <link rel="alternate" hreflang="en" href="https://tawari.id/delete-account.html">
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
-<link rel="stylesheet" href="assets/site.css?v=65718cd2">
+<link rel="stylesheet" href="assets/site.css?v=4e88366c">
 </head>
 <body class="doc">
 <header class="bar">
@@ -20,7 +20,7 @@
     <a href="en/species-card.html">Species card</a>
     <a href="en/learn.html">Learn</a>
   </nav>
-  <div class="bar-end"><a class="join" href="#waitlist">Join</a><nav class="lang" aria-label="Language"><a href="eliminar-cuenta.html" hreflang="es" lang="es">Español</a></nav></div>
+  <div class="bar-end"><a class="join" href="#download">Download</a><nav class="lang" aria-label="Language"><a href="eliminar-cuenta.html" hreflang="es" lang="es">Español</a></nav></div>
 </header>
 <main class="prose">
 <p class="eyebrow"><a href="en/">‹ Back to Tawari</a></p>
@@ -65,42 +65,34 @@
 </main>
 
 <!-- waitlist:start -->
-<section id="waitlist">
+<span id="waitlist"></span>
+<section id="download">
   <div class="wrap">
-    <div class="wait">
-      <p class="eyebrow">Waitlist</p>
-      <h2>Be among the first to explore.</h2>
-      <p class="lede" style="margin-bottom:0">We'll let you know when access opens. No spam: just one note when it matters.</p>
-      <form id="waitlist-form" novalidate>
-        <label class="field-label" for="email">Your email</label>
-        <div class="form-row">
-          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
-          <select id="country" name="country" aria-label="Country" required>
-            <option value="CO" selected>Colombia</option>
-            <option value="US">United States</option>
-            <option value="EC">Ecuador</option>
-            <option value="PE">Peru</option>
-            <option value="VE">Venezuela</option>
-            <option value="PA">Panama</option>
-            <option value="MX">Mexico</option>
-            <option value="AR">Argentina</option>
-            <option value="CL">Chile</option>
-            <option value="BR">Brazil</option>
-            <option value="ES">Spain</option>
-            <option value="GB">United Kingdom</option>
-            <option value="XX">Other</option>
-          </select>
-          <button type="submit" id="submit">Notify me</button>
-        </div>
-        <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent"><input type="checkbox" id="consent" required> <span>I have read the <a href="privacy.html">privacy policy</a> and agree to receive one email about the Tawari beta.</span></label>
-        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
-      </form>
+    <div class="section-head">
+      <p class="eyebrow">Download</p>
+      <h2>Take Tawari into the field.</h2>
+      <p class="lede">Free, in Spanish and English.</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <h3>iPhone</h3>
+        <p>Tawari is on the App Store.</p>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6812935202" rel="noopener">Download on the App Store</a>
+      </div>
+      <div class="dl-card">
+        <h3>Android, in testing</h3>
+        <p>On Android, Tawari is in a closed test on Google Play. To join, use the same Google account you have in the Play Store for all three steps:</p>
+        <ol class="dl-steps">
+          <li>Join the testers' group: open <a href="https://groups.google.com/g/tawari-testers" rel="noopener">groups.google.com/g/tawari-testers</a> and tap "Join group".</li>
+          <li>Open <a href="https://play.google.com/apps/testing/com.martinsmit.tawari" rel="noopener">the test page</a> and tap "Become a tester".</li>
+          <li>On that same page, tap "Download it on Google Play" and install Tawari. If the Play Store says the app isn't available, wait a few minutes and open the test page again.</li>
+        </ol>
+        <p class="dl-note">Please stay in the group and keep the app installed for at least 14 days in a row: Google opens an app to everyone on Android only once 12 testers have had it for 14 days in a row.</p>
+      </div>
     </div>
   </div>
 </section>
 <!-- waitlist:end -->
 <footer class="foot"><p>© 2026 Tawari · <a href="mailto:hello@tawari.id">hello@tawari.id</a> · <a href="privacy.html">Privacy</a></p></footer>
-<script src="assets/waitlist.js?v=6331dd1f" defer></script>
 </body>
 </html>
