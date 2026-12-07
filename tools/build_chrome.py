@@ -3,13 +3,15 @@
 
 Founder, 17 Oct 2026: only the first tab goes to the home page; every other tab is its own
 page. Tabs: Inicio · Gincanas · La ficha · Aprender (Home · Field-finds · Species card · Learn),
-plus an «Únete» button that goes to the waitlist form at the foot of the SAME page, so it never
-leaves the page you are on.
+plus a «Descarga» / "Download" button (Dec 2026; it was «Únete» / "Join" for the waitlist) that
+goes to the download block at the foot of the SAME page, so it never leaves the page you are on.
 
 - The header of each page is rebuilt (the page's own language link is kept as it is).
-- The waitlist block is copied from the home page of the same language (between the
+- The download block (the App Store link and the Android closed test's steps; still between the
+  waitlist markers, which keep their old name) is copied from the home page of the same language (between the
   <!-- waitlist:start --> and <!-- waitlist:end --> markers) to just after </main>.
-- The form's script lives in assets/waitlist.js; this adds the tag where it is missing.
+- The waitlist form was removed on 6 Dec 2026 (founder, in chat); this removes any tag left for
+  its old script, assets/waitlist.js.
 
 Run order: build_privacy.py and build_ficha.py first (they write whole pages), then this,
 then tools/stamp_assets.js last.   python3 tools/build_chrome.py [page ...]
@@ -24,7 +26,7 @@ TABS = {
     'es': [('home', './', 'Inicio'), ('gincanas', 'gincanas.html', 'Gincanas'), ('ficha', 'ficha.html', 'La ficha'), ('aprender', 'aprender.html', 'Aprender')],
     'en': [('home', './', 'Home'), ('gincanas', 'field-finds.html', 'Field-finds'), ('ficha', 'species-card.html', 'Species card'), ('aprender', 'learn.html', 'Learn')],
 }
-JOIN = {'es': ('Únete', '#lista', 'Secciones'), 'en': ('Join', '#waitlist', 'Sections')}
+JOIN = {'es': ('Descarga', '#descarga', 'Secciones'), 'en': ('Download', '#download', 'Sections')}
 
 # page: (language, current tab or None, base for tab links, asset prefix)
 PAGES = {
@@ -35,6 +37,7 @@ PAGES = {
     'estado.html': ('es', None, '', 'assets/'),
     'privacidad.html': ('es', None, '', 'assets/'),
     'eliminar-cuenta.html': ('es', None, '', 'assets/'),
+    'nombres-gbif.html': ('es', None, '', 'assets/'),
     'en/index.html': ('en', 'home', '', '../assets/'),
     'en/field-finds.html': ('en', 'gincanas', '', '../assets/'),
     'en/species-card.html': ('en', 'ficha', '', '../assets/'),
@@ -109,9 +112,7 @@ def main(only=None):
                     sys.exit(f'{page}: no </main>')
                 k += len('</main>')
                 s = s[:k] + '\n\n' + block + s[k:]
-        tag = f'<script src="{assets}waitlist.js" defer></script>'
-        if 'waitlist.js' not in s:
-            s = s.replace('</body>', tag + '\n</body>', 1)
+        s = re.sub(r'<script src="[^"]*waitlist\.js[^"]*" defer></script>\n?', '', s)
         write(page, s)
         print('chrome:', page)
 

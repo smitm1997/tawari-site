@@ -11,22 +11,26 @@ Custom domain via `CNAME` (`tawari.id`), HTTPS enforced.
 | `en/index.html` | English | Same structure and the same claims |
 | `gincanas.html` / `en/field-finds.html` | ES / EN | The 25 Field-finds, browsable (see the explorer below) |
 | `ficha.html` / `en/species-card.html` | ES / EN | **Generated** by `tools/build_ficha.py`: one long species card (the monarch), each section labelled |
-| `aprender.html` / `en/learn.html` | ES / EN | Learn: biomes, the families and groups, the essays |
+| `aprender.html` / `en/learn.html` | ES / EN | Learn: biomes, the families and groups, the essays. The families and essays lists and their counts are **generated** by `tools/build_learn.js` (see below) |
 | `estado.html` / `en/status.html` | ES / EN | Every counted figure. Linked from the footer, not the front page. |
 | `privacidad.html` / `privacy.html` | ES / EN | **Generated** — see below |
 | `eliminar-cuenta.html` / `delete-account.html` | ES / EN | Account deletion, the web link Google Play asks for (WP-253). Hand-written; `build_privacy.py` links it from the policy's deletion paragraph (anchor `#eliminar-cuenta` / `#delete-account`) and its footer. |
 
-**The header and the waitlist come from one place**, `tools/build_chrome.py`. Founder,
+**The header and the download block come from one place**, `tools/build_chrome.py`. Founder,
 17 Oct 2026: only the first tab goes to the home page. The tabs are Inicio · Gincanas ·
-La ficha · Aprender (Home · Field-finds · Species card · Learn). «Únete» / "Join" is a
-button that scrolls to the waitlist form at the foot of the same page. The form's block
-is copied from the home page of the same language (between `<!-- waitlist:start -->` and
-`<!-- waitlist:end -->`), and its script is `assets/waitlist.js`. To change a tab or the
-form, edit the tool or the home page's block, then run, in this order:
+La ficha · Aprender (Home · Field-finds · Species card · Learn). «Descarga» / "Download" is a
+button that scrolls to the download block at the foot of the same page (since 6 Dec 2026; it
+was «Únete» / "Join" for the waitlist). The block holds the App Store link
+(`https://apps.apple.com/app/id6812935202`, the app's `ascAppId` in the app repo's `eas.json`),
+the three steps to join the Google Play closed test (the testers' Google Group, then the opt-in
+link, then the install). The waitlist form was removed on 6 Dec 2026 (founder, in chat); the
+markers keep their old name. The block is copied from the home page of the same language
+(between `<!-- waitlist:start -->` and `<!-- waitlist:end -->`). To change a tab or the
+block, edit the tool or the home page's block, then run, in this order:
 
 ```
 python3 tools/build_ficha.py      # only if the ficha page changed
-python3 tools/build_chrome.py     # every page's header and waitlist
+python3 tools/build_chrome.py     # every page's header and download block
 node tools/stamp_assets.js        # last
 ```
 
@@ -79,7 +83,7 @@ Do not write "Quest" on the site; the app moved off that word.
 ## The Field-find explorer
 
 `gincanas.html` and `en/field-finds.html` hold a browsable view of every live Field-find
-in the app (17 Oct 2026: 25 places, 1,497 entries, 900 species), no install, no session.
+in the app (6 Dec 2026: 25 places, 1,364 entries, 891 species), no install, no session.
 Pieces:
 
 - `assets/finds/index.json`: the places (slug, names, short label, department, natural
@@ -194,10 +198,20 @@ sits above its slice. The labels and band heights live in `tools/build_ficha.py`
 `--check` compares the heights with the files. After a new capture, re-cut the bands at
 the section rules, update the heights, run the tool, then `build_chrome.py` and the stamp.
 
-## Waitlist
+## Learn lists
 
-The form posts one row to `public.waitlist` through Supabase's REST API using the
-publishable key. Row-level security allows anonymous INSERT only — no select, update
+The families and essays on `aprender.html` and `en/learn.html` are written by
+`NODE_PATH=~/dev/Tawari/node_modules node tools/build_learn.js` (read only, like `build_finds.js`):
+every Learn page the app renders (`gate_state` pass or warn), grouped, ordered and named by the
+app's own `utils/familyGroups.ts` (bundled on the fly with the app repo's esbuild), each with the
+icon the app draws (`assets/learn/icons/<key>.webp`, 176 px, made from `final-icons/`), and the
+published essays the app lists. It rewrites only what sits between the `<!-- learn:...:start/end -->`
+markers and the elements marked `data-learn`, and deletes icons no row uses. `--check` writes nothing.
+
+## Waitlist (removed 6 Dec 2026)
+
+The site no longer has a form. Until then, the form posted one row to `public.waitlist` through
+Supabase's REST API using the publishable key; the table keeps the sign-ups already made. Row-level security allows anonymous INSERT only, no select, update
 or delete. Table and policy: `docs/handoff/sql/WS-D133-081-waitlist.sql`.
 
 ## Weight
