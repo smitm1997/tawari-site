@@ -34,6 +34,10 @@
 //     at creativecommons.org (which forwards to the current version), not to a deed.
 //
 //   NODE_PATH=~/dev/Tawari/node_modules node tools/build_finds.js [--app ~/dev/Tawari]
+//   NODE_PATH=~/dev/Tawari/node_modules node tools/build_finds.js --hooks
+//     only the hook line of each species already in the place files (hookEs, hookEn): the card's own
+//     opening sentence, as the app shows it (species_detail.content_public, the public copy). The lists,
+//     the names and the photos are left exactly as they are. A card held for review gets no hook.
 //   node tools/fetch_find_photos.js assets/finds/index.json assets/finds
 //
 // It connects with the app repo's read-only helper (scripts/register/registerCanary.js
@@ -207,7 +211,54 @@ const author = (s) => (s ? String(s).replace(/^photo by\s+/i, '').replace(/\s+/g
 const sameText = (a, b) => (author(a) || '').toLowerCase() === (author(b) || '').toLowerCase();
 const byLabel = (a, b) => a.labelEs.localeCompare(b.labelEs, 'es');
 
+// The card's hook, in each language, as the app's pickHook reads it (trimmed; blank is absent). A card held
+// for review shows no hook here, whatever the reason for the hold: null beats thin.
+function hooksOf(r) {
+  if (r.requires_review === true) return {};
+  const out = {};
+  const es = String(r.hook_es || '').trim();
+  const en = String(r.hook_en || '').trim();
+  if (es) out.hookEs = es;
+  if (en) out.hookEn = en;
+  return out;
+}
+
+// --hooks: read the hook of every species already in the place files and write it into them. Nothing else
+// in a file changes: not the list, not a name, not a photo.
+async function hooksOnly() {
+  const DIR = path.join(SITE, 'assets', 'finds');
+  const names = fs.readdirSync(DIR).filter((f) => f.endsWith('.json') && f !== 'index.json');
+  const files = names.map((f) => ({ f, data: JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) }));
+  const ids = [...new Set(files.flatMap((x) => x.data.species.map((s) => s.id)))];
+  const c = await openReadOnly();
+  let rows;
+  try {
+    rows = (await c.query(
+      `SELECT sd.species_id::text AS id, sd.requires_review,
+              sd.content_public->'es'->>'hook' AS hook_es, sd.content_public->'en'->>'hook' AS hook_en
+         FROM species_detail sd WHERE sd.species_id = ANY($1::uuid[])`, [ids])).rows;
+  } finally {
+    await c.query('ROLLBACK').catch(() => {});
+    await c.end();
+  }
+  const by = new Map(rows.map((r) => [r.id, r]));
+  let withHook = 0, held = 0, none = 0;
+  for (const x of files) {
+    for (const s of x.data.species) {
+      delete s.hookEs; delete s.hookEn;
+      const r = by.get(s.id);
+      if (r && r.requires_review === true) { held += 1; continue; }
+      const h = r ? hooksOf(r) : {};
+      if (h.hookEs || h.hookEn) withHook += 1; else none += 1;
+      Object.assign(s, h);
+    }
+    fs.writeFileSync(path.join(DIR, x.f), JSON.stringify(x.data));
+  }
+  console.log(`${files.length} place files, ${ids.length} distinct species: ${withHook} entries with a hook, ${none} without one, ${held} held for review (no hook)`);
+}
+
 (async () => {
+  if (process.argv.includes('--hooks')) return hooksOnly();
   const DIR = path.join(SITE, 'assets/finds');
   const LEGACY = path.join(SITE, 'assets/finds.json'); // the three-place file this replaces
   // What the site holds now, to tell a thumbnail that is still its hero's from one that is not.
@@ -233,7 +284,8 @@ const byLabel = (a, b) => a.labelEs.localeCompare(b.labelEs, 'es');
               qs.establishment, qs.establishment_source,
               s.scientific_name AS sci, s.common_name_es AS es, s.common_name_en AS en,
               s.iconic_group AS "group", s.family, s.iucn_status AS iucn, s.is_endemic_colombia AS endemic,
-              sd.requires_review, sd.content_public->'_hold'->>'kind' AS hold_kind
+              sd.requires_review, sd.content_public->'_hold'->>'kind' AS hold_kind,
+              sd.content_public->'es'->>'hook' AS hook_es, sd.content_public->'en'->>'hook' AS hook_en
          FROM quest_species qs
          JOIN species s ON s.id = qs.species_id
          LEFT JOIN species_detail sd ON sd.species_id = qs.species_id
@@ -288,6 +340,7 @@ const byLabel = (a, b) => a.labelEs.localeCompare(b.labelEs, 'es');
         introduced: r.establishment === 'introduced' && !!String(r.establishment_source || '').trim(),
         obs: r.obs,
       };
+      Object.assign(s, hooksOf(r));
       const o = oldById.get(r.id);
       if (o && (o.es || null) !== es) report.renamed.push(`${o.es} -> ${es} (${r.sci})`);
       const all = imgsBy.get(r.id) || [];
