@@ -15,6 +15,7 @@
     noimgLong: 'Todavía no tenemos una foto de esta especie que podamos mostrar.',
     endemic: 'ENDÉMICA', endemicLong: 'ENDÉMICA DE COLOMBIA', photo: 'Foto', illustration: 'Ilustración', close: 'Cerrar',
     unknown: 'autor no indicado', introduced: 'Introducida', cropped: 'recortada', deed: 'deed.es',
+    app: 'Conoce más en la app',
     publicDomain: 'dominio público',
     pick: function (n) { return 'Elige una de las ' + n + ' gincanas'; }, region: function (r) { return 'región ' + r; },
     species: function (n) { return n + (n === 1 ? ' especie' : ' especies'); },
@@ -31,6 +32,7 @@
     noimgLong: "We don't have a photo of this species we can show yet.",
     endemic: 'ENDEMIC', endemicLong: 'ENDEMIC TO COLOMBIA', photo: 'Photo', illustration: 'Illustration', close: 'Close',
     unknown: 'photographer not recorded', introduced: 'Introduced', cropped: 'cropped', deed: 'deed.en',
+    app: 'Learn more in the app',
     publicDomain: 'public domain',
     pick: function (n) { return 'Choose one of the ' + n + ' Field-finds'; }, region: function (r) { return r + ' region'; },
     species: function (n) { return n + ' species'; },
@@ -242,6 +244,16 @@
   el('findMore').addEventListener('click', function () { shown += PAGE; render(); });
   el('findQ').addEventListener('input', function (e) { term = e.target.value; shown = PAGE; if (LISTS[cur]) render(); });
   el('dlgClose').addEventListener('click', function () { el('dlgSp').close(); });
+  // «Conoce más en la app» leads to the page's own download section. The card closes and the page
+  // scrolls there, so the address keeps naming the place (a plain #descarga would replace it).
+  el('dlgApp').textContent = T.app;
+  el('dlgApp').addEventListener('click', function (e) {
+    var to = document.getElementById((this.getAttribute('href') || '').slice(1));
+    if (!to) return;
+    e.preventDefault();
+    el('dlgSp').close();
+    to.scrollIntoView();
+  });
   window.addEventListener('hashchange', function () { var s = INDEX && fromHash(); if (s && s !== cur) select(s); });
 
   function open(s) {
@@ -261,6 +273,11 @@
     if (s.iucn) b += '<span class="b' + (THREATENED[s.iucn] ? ' thr' : '') + '">' + esc(IUCN[s.iucn] || s.iucn) + '</span>';
     b += '<span class="b">' + esc(GROUP[s.group] || s.group) + '</span>';
     el('dlgBadges').innerHTML = b;
+    // The card's hook: its own opening line, in the page's language only (the app never shows one
+    // language as the other without saying so). A species without one shows nothing here.
+    var hook = ES ? s.hookEs : s.hookEn;
+    el('dlgHook').textContent = hook || '';
+    el('dlgHook').hidden = !hook;
     // CC BY and CC BY-SA require attribution; it ships with the photo, always: the author,
     // the licence linked to its deed (when its version is known), the source linked to the
     // original, and «recortada», because the dialog draws the photo cropped to 4:3 (the
