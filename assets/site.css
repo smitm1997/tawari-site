@@ -67,10 +67,12 @@ p { margin: 0 0 1em; }
 .nav { display: none; gap: 22px; font-family: var(--mono); font-size: .8rem; }
 .nav a { color: var(--ink-2); text-decoration: none; }
 .bar-end { display: flex; align-items: center; gap: 8px; }
-.join { font-family: var(--mono); font-size: .8rem; text-decoration: none; color: #fff; background: var(--forest); border: 1px solid var(--forest); border-radius: 999px; padding: 6px 12px; }
+/* the two header buttons share one box: «English» sits in a wrapper as an inline link, whose padding never added to its height */
+.join, .lang a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 32px; min-width: 88px; padding: 0 12px; font-family: var(--mono); font-size: .8rem; line-height: 1; text-decoration: none; border-radius: 999px; }
+.join { color: #fff; background: var(--forest); border: 1px solid var(--forest); }
 .join:hover { background: var(--forest-deep); }
 .nav a:hover { color: var(--ink); }
-.lang a { font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; color: var(--ink); background: var(--surface); }
+.lang a { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
 @media (min-width: 820px) { .nav { display: flex; } }
 
 /* hero */
