@@ -63,7 +63,10 @@ p { margin: 0 0 1em; }
 /* header */
 .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: rgba(247,246,242,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .wordmark { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); text-decoration: none; letter-spacing: .01em; display: inline-flex; align-items: center; gap: 10px; }
-.wordmark img { width: 28px; height: 28px; border-radius: 6px; }
+.wordmark img { width: 42px; height: auto; }
+/* a 360 px phone: the name and both buttons stay on one row */
+@media (max-width: 374px) { .wordmark { gap: 8px; } .wordmark img { width: 36px; } }
+@media (min-width: 820px) { .wordmark { font-size: 1.75rem; gap: 12px; } .wordmark img { width: 56px; } }
 .nav { display: none; gap: 22px; font-family: var(--mono); font-size: .8rem; }
 .nav a { color: var(--ink-2); text-decoration: none; }
 .bar-end { display: flex; align-items: center; gap: 8px; }
@@ -149,6 +152,8 @@ section + section { border-top: 1px solid var(--line); }
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 32px 20px 44px; color: var(--ink-2); font-size: .9rem; }
 .foot .wrap { display: grid; gap: 10px; }
+.foot-mark { display: inline-block; width: 72px; line-height: 0; margin-bottom: 10px; }
+.foot-mark img { width: 72px; height: auto; }
 .foot .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: .78rem; }
 
 /* document pages (privacy) */

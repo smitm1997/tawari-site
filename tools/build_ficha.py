@@ -97,8 +97,8 @@ PAGE = {
         caption='Capturas de la app en un iPhone, octubre de 2026. Fotos de la ficha: Daniel Hincapie y otros autores (CC BY y CC0, vía GBIF y Wikimedia Commons), con sus créditos en la sección de fuentes.',
         cta=('Conoce las gincanas', 'gincanas.html'), cta2=('Aprender', 'aprender.html'),
         next_text='Cada gincana es una lista de fichas como esta: las especies que de verdad viven en un lugar.',
-        og_image='https://tawari.id/assets/og-es.jpg',
-        og_alt='Ilustración: un tucán, mariposas azules, un felino, helechos y hongos alrededor de una etiqueta que dice «TAWARI, Guía de campo viva».',
+        og_image='https://tawari.id/assets/share-es.jpg',
+        og_alt='El logo de Tawari, una mariposa morpho azul, junto a un manglar ilustrado sobre el agua. Dice «Tawari, tu guía de campo viva de Colombia».',
     ),
     'en': dict(
         path='en/species-card.html', other='ficha.html', lang='en', locale='en_US', alt_locale='es_CO',
@@ -111,8 +111,8 @@ PAGE = {
         caption='Screens from the app on an iPhone, October 2026. Card photos: Daniel Hincapie and other authors (CC BY and CC0, via GBIF and Wikimedia Commons), credited in the card\'s sources section.',
         cta=('Meet the Field-finds', 'field-finds.html'), cta2=('Learn', 'learn.html'),
         next_text='Every Field-find is a list of cards like this one: the species that really live in one place.',
-        og_image='https://tawari.id/assets/og.jpg',
-        og_alt='Illustration: a toucan, blue butterflies, a wild cat, ferns and mushrooms around a label reading "TAWARI, A Living Field Guide".',
+        og_image='https://tawari.id/assets/share-en.jpg',
+        og_alt="The Tawari logo, a blue morpho butterfly, beside an illustrated mangrove over the water. It reads: Tawari, your living field guide to Colombia.",
     ),
 }
 
@@ -172,7 +172,7 @@ def build(lang):
 <meta property="og:image:alt" content="{esc(p['og_alt'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F6F2">
-<link rel="icon" href="{a}favicon-32.png" type="image/png">
+<link rel="icon" href="{a}favicon-96.png" type="image/png">
 <link rel="apple-touch-icon" href="{a}mark-morpho-180.png">
 <link rel="preload" href="{a}fonts/Gelasio-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a}site.css">
@@ -181,7 +181,7 @@ def build(lang):
 <body>
 
 <header class="bar">
-  <a class="wordmark" href="{p['home']}"><img src="{a}mark-morpho-56.webp" alt="" width="28" height="28">Tawari</a>
+  <a class="wordmark" href="{p['home']}"><img src="{a}logo-morpho.webp" alt="" width="50" height="39">Tawari</a>
   <nav class="nav" aria-label="{nav_label}"></nav>
   <div class="lang"><a href="{other_rel}" hreflang="{other_lang}" lang="{other_lang}">{other_label}</a></div>
 </header>
