@@ -138,12 +138,12 @@ def build(lang: str, src_dir: str, date: str, css_href: str) -> str:
 <link rel="canonical" href="https://tawari.id/{p['file']}">
 <link rel="alternate" hreflang="es" href="https://tawari.id/privacidad.html">
 <link rel="alternate" hreflang="en" href="https://tawari.id/privacy.html">
-<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="icon" href="assets/favicon-96.png" type="image/png">
 <link rel="stylesheet" href="{css_href}">
 </head>
 <body class="doc">
 <header class="bar">
-  <a class="wordmark" href="{p['home']}"><img src="assets/mark-morpho-56.webp" alt="" width="28" height="28">Tawari</a>
+  <a class="wordmark" href="{p['home']}"><img src="assets/logo-morpho.webp" alt="" width="50" height="39">Tawari</a>
   <nav class="lang" aria-label="{p['lang_nav']}"><a href="{p['other']}" hreflang="{p['other_lang']}" lang="{p['other_lang']}">{p['other_label']}</a></nav>
 </header>
 <main class="prose">
@@ -151,7 +151,7 @@ def build(lang: str, src_dir: str, date: str, css_href: str) -> str:
 {body}
 <p class="meta">{p['updated']}: {date}</p>
 </main>
-<footer class="foot"><p>© 2026 Tawari · <a href="mailto:{CONTACT}">{CONTACT}</a> · <a href="{p['delete_href']}">{p['delete_foot']}</a></p></footer>
+<footer class="foot"><a class="foot-mark" href="{p['home']}" aria-label="Tawari"><img src="assets/logo-morpho.webp" alt="" width="72" height="56" loading="lazy"></a><p>© 2026 Tawari · <a href="mailto:{CONTACT}">{CONTACT}</a> · <a href="{p['delete_href']}">{p['delete_foot']}</a></p></footer>
 </body>
 </html>
 """

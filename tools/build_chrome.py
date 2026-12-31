@@ -73,7 +73,7 @@ def header(page, old):
         links.append(f'    <a href="{href}"{aria}>{label}</a>')
     join, anchor, nav_label = JOIN[lang]
     return (f'<header class="bar">\n'
-            f'  <a class="wordmark" href="{home}"><img src="{assets}mark-morpho-56.webp" alt="" width="28" height="28">Tawari</a>\n'
+            f'  <a class="wordmark" href="{home}"><img src="{assets}logo-morpho.webp" alt="" width="50" height="39">Tawari</a>\n'
             f'  <nav class="nav" aria-label="{nav_label}">\n' + '\n'.join(links) + '\n  </nav>\n'
             f'  <div class="bar-end"><a class="join" href="{anchor}">{join}</a>{lang_div.group(0)}</div>\n'
             f'</header>')
